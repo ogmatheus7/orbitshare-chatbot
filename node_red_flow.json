@@ -1,0 +1,198 @@
+[
+    {
+        "id": "af3cdc743378504c",
+        "type": "tab",
+        "label": "OrbitShare",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "node-receiver",
+        "type": "telegram receiver",
+        "z": "af3cdc743378504c",
+        "name": "Receber Telegram",
+        "bot": "7964cceb95b921ac",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "x": 430,
+        "y": 500,
+        "wires": [
+            [
+                "node-create-session",
+                "35903386834c7004"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "node-create-session",
+        "type": "http request",
+        "z": "af3cdc743378504c",
+        "name": "Criar Sessão Watson",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.us-east.assistant.watson.cloud.ibm.com/instances/9a2aee82-70c3-4531-9082-81d10b41944d/v2/assistants/39eb7eab-ce61-4e73-92ee-7337c7389c1c/sessions?version=2021-11-27",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "basic",
+        "senderr": false,
+        "headers": [],
+        "x": 660,
+        "y": 500,
+        "wires": [
+            [
+                "node-send-message",
+                "91a42ab42ff0b967"
+            ]
+        ]
+    },
+    {
+        "id": "node-send-message",
+        "type": "function",
+        "z": "af3cdc743378504c",
+        "name": "Montar Mensagem Watson",
+        "func": "var sessionId = msg.payload.session_id;\nvar userText = msg.originalMessage.text;\n\nmsg.session_id = sessionId;\nmsg.payload = {\n    input: { text: userText },\n    session_id: sessionId\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 500,
+        "wires": [
+            [
+                "node-watson-request"
+            ]
+        ]
+    },
+    {
+        "id": "node-watson-request",
+        "type": "http request",
+        "z": "af3cdc743378504c",
+        "name": "Enviar para Watson",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.us-east.assistant.watson.cloud.ibm.com/instances/9a2aee82-70c3-4531-9082-81d10b41944d/v2/assistants/39eb7eab-ce61-4e73-92ee-7337c7389c1c/message?version=2021-11-27",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "basic",
+        "senderr": false,
+        "headers": [],
+        "x": 1230,
+        "y": 500,
+        "wires": [
+            [
+                "node-format-response"
+            ]
+        ]
+    },
+    {
+        "id": "node-format-response",
+        "type": "function",
+        "z": "af3cdc743378504c",
+        "name": "Formatar Resposta",
+        "func": "var response = msg.payload;\nvar text = '';\n\nif (response && response.output && response.output.generic && response.output.generic.length > 0) {\n    for (var i = 0; i < response.output.generic.length; i++) {\n        var item = response.output.generic[i];\n        if (item.text) {\n            text += item.text + '\\n';\n        }\n    }\n}\n\nif (!text) {\n    text = 'Desculpe, não entendi. Pode reformular?';\n}\n\nvar chatId = msg.originalMessage ? msg.originalMessage.chat.id : msg.payload.chatId;\n\nmsg.payload = {\n    chatId: chatId,\n    type: 'message',\n    content: String(text.trim()).substring(0, 4000)\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1470,
+        "y": 500,
+        "wires": [
+            [
+                "node-sender"
+            ]
+        ]
+    },
+    {
+        "id": "node-sender",
+        "type": "telegram sender",
+        "z": "af3cdc743378504c",
+        "name": "Enviar Telegram",
+        "bot": "7964cceb95b921ac",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1680,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "91a42ab42ff0b967",
+        "type": "debug",
+        "z": "af3cdc743378504c",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "35903386834c7004",
+        "type": "debug",
+        "z": "af3cdc743378504c",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 240,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "7964cceb95b921ac",
+        "type": "telegram bot",
+        "botname": "OrbitShareFIAP_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "cd97985dc1af9dd0",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot": "16.4.0"
+        }
+    }
+]

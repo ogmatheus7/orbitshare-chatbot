@@ -1,0 +1,1889 @@
+{
+  "name": "OrbitShare-action",
+  "type": "action",
+  "counts": {
+    "actions": 9,
+    "intents": 6,
+    "entities": 7,
+    "data_types": 0,
+    "collections": 0,
+    "global_variables": 5
+  },
+  "status": "Available",
+  "language": "en",
+  "skill_id": "7466b83e-0419-483b-822a-58e4fb1c4548",
+  "workspace": {
+    "actions": [
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "digression_failure",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "Sorry I couldn't confirm if you wanted to return to previous topic, let me connect to an agent."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "digression_failure",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Failed to confirm topic return"
+                }
+              ]
+            },
+            "next_step": "step_001"
+          },
+          {
+            "step": "step_001",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "I'm afraid I don't understand. I can connect you to an agent."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_001",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Step validation failed"
+                }
+              ]
+            },
+            "next_step": "step_002"
+          },
+          {
+            "step": "step_002",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "Sorry I couldn't assist you. I will connect you to an agent right away."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_002",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Agent requested"
+                }
+              ]
+            },
+            "next_step": "step_003"
+          },
+          {
+            "step": "step_003",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "I am afraid I do not understand what you are asking, let me connect you to an agent."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_003",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "No action matches"
+                }
+              ]
+            },
+            "next_step": "step_004"
+          },
+          {
+            "step": "step_004",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "It seems this conversation would be best managed by a human agent. Let me connect you to one of our agents."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_004",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Danger word detected"
+                }
+              ]
+            },
+            "next_step": "step_005"
+          },
+          {
+            "step": "step_005",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "It seems this conversation would be best managed by a human agent. Let me connect you to one of our agents."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_005",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Profanity detected"
+                }
+              ]
+            }
+          }
+        ],
+        "title": "Fallback",
+        "action": "fallback",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "fallback_connect_to_agent"
+        },
+        "variables": [
+          {
+            "title": "Topic return failed",
+            "variable": "digression_failure",
+            "data_type": "any"
+          },
+          {
+            "title": "I'm afraid I don't understand. I can connect you to an agent.",
+            "variable": "step_001",
+            "data_type": "any"
+          },
+          {
+            "title": "Sorry I couldn't assist you. I will connect you to an agent righ",
+            "variable": "step_002",
+            "data_type": "any"
+          },
+          {
+            "title": "I am afraid I do not understand what you are asking, let me conn",
+            "variable": "step_003",
+            "data_type": "any"
+          },
+          {
+            "title": "It seems this conversation would be best managed",
+            "variable": "step_004",
+            "data_type": "any"
+          },
+          {
+            "title": "Profanity - It seems this conversation",
+            "variable": "step_005",
+            "data_type": "any"
+          }
+        ],
+        "next_action": "run_always",
+        "disambiguation_opt_out": true
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "danger_word_detected",
+            "type": "standard",
+            "title": "Connect to agent",
+            "handlers": [],
+            "resolver": {
+              "type": "fallback"
+            },
+            "variable": "danger_word_detected_variable",
+            "condition": {
+              "entity": "danger_words"
+            },
+            "next_step": "profanity_detected"
+          },
+          {
+            "step": "profanity_detected",
+            "type": "standard",
+            "title": "Show warning",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Please use appropriate language when interacting with the assistant."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "max_hits",
+                "handler": "max_hits_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "max_hits": 2,
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "profanity_detected_variable",
+            "condition": {
+              "entity": "profane_words"
+            }
+          }
+        ],
+        "title": "Trigger word detected",
+        "action": "run_always",
+        "boosts": [],
+        "handlers": [],
+        "variables": [
+          {
+            "title": "Profanity detected",
+            "variable": "danger_word_detected_variable",
+            "data_type": "any"
+          },
+          {
+            "title": "Profane word detected",
+            "variable": "profanity_detected_variable",
+            "data_type": "any"
+          }
+        ],
+        "next_action": "anything_else"
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_001",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "I'm afraid I don't understand. Please rephrase your question."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_001",
+            "condition": {
+              "lte": [
+                {
+                  "system_variable": "no_action_matches_count"
+                },
+                {
+                  "scalar": 3
+                }
+              ]
+            },
+            "next_step": "step_002"
+          },
+          {
+            "step": "step_002",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "invoke_another_action_and_end",
+              "invoke_action": {
+                "action": "fallback",
+                "policy": "default",
+                "parameters": null,
+                "result_variable": "step_002_result_1",
+                "ignore_end_action_steps": false
+              }
+            },
+            "variable": "step_002",
+            "condition": {
+              "gt": [
+                {
+                  "system_variable": "no_action_matches_count"
+                },
+                {
+                  "scalar": 3
+                }
+              ]
+            }
+          }
+        ],
+        "title": "No matches",
+        "action": "anything_else",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "expression": "anything_else"
+        },
+        "variables": [
+          {
+            "title": "I am afraid I do not understand what you are asking, please re-p",
+            "variable": "step_001",
+            "data_type": "any"
+          },
+          {
+            "variable": "step_002",
+            "data_type": "any"
+          },
+          {
+            "variable": "step_002_result_1",
+            "data_type": "any"
+          }
+        ],
+        "disambiguation_opt_out": true
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_196",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Aqui estão as missões disponíveis na plataforma OrbitShare:\n\n🚀 Missão Alfa-7 — Órbita baixa — Lançamento: 15/08/2026 — Espaço disponível: 12kg\n🚀 Missão Beta-3 — Órbita polar — Lançamento: 02/10/2026 — Espaço disponível: 8kg\n🚀 Missão Gama-1 — Órbita geoestacionária — Lançamento: 20/11/2026 — Espaço disponível: 5kg\n\nPara fazer uma reserva em alguma dessas missões, é só me dizer!"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_196",
+            "next_step": "step_733"
+          },
+          {
+            "step": "step_733",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Quer fazer uma reserva em alguma dessas missões?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Sim, quero reservar",
+                      "value": {
+                        "input": {
+                          "text": "Sim, quero reservar"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Não, obrigado",
+                      "value": {
+                        "input": {
+                          "text": "Não, obrigado"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "context": {
+              "variables": [
+                {
+                  "value": {
+                    "scalar": "consultada"
+                  },
+                  "skill_variable": "missao_interesse"
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_5751",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_733"
+          }
+        ],
+        "title": "Quais missões estão disponíveis?",
+        "action": "action_19155",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "action_19155_intent_38321"
+        },
+        "variables": [
+          {
+            "title": "Aqui estão as missões disponíveis na plataforma OrbitShare: 🚀 M",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_196",
+            "data_type": "any"
+          },
+          {
+            "title": "Quer fazer uma reserva em alguma dessas missões?",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_733",
+            "data_type": "any"
+          }
+        ],
+        "launch_mode": "learning",
+        "next_action": "fallback",
+        "display_name": "Consultar Missões",
+        "topic_switch": {
+          "allowed_from": true,
+          "allowed_into": true,
+          "never_return": false
+        },
+        "disambiguation_opt_out": false
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_001",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "Welcome, how can I assist you?"
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_001"
+          }
+        ],
+        "title": "Greet customer",
+        "action": "welcome",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "expression": "welcome"
+        },
+        "variables": [
+          {
+            "variable": "step_001",
+            "data_type": "any"
+          }
+        ],
+        "next_action": "action_46715",
+        "disambiguation_opt_out": true
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_451",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "O OrbitShare é uma plataforma de rideshare para lançamento de satélites. Em vez de pagar por um foguete inteiro, você reserva apenas o espaço que precisa — cobramos por quilo.\n\nComo funciona:\n\n\n  1. Você se cadastra e registra sua carga\n  2. Escolhe uma missão disponível\n  3. Reserva o espaço em kg\n  4. Acompanha o status até o lançamento\n\nNossos planos começam a partir de R$ 50.000 por kg."
+                          },
+                          {
+                            "scalar": " Temos missões para órbita baixa, polar e geoestacionária.\n\nQuer fazer uma reserva ou tem mais alguma dúvida?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_451"
+          }
+        ],
+        "title": "Como funciona o OrbitShare?",
+        "action": "action_46715",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "action_46715_intent_43774"
+        },
+        "variables": [
+          {
+            "title": "O OrbitShare é uma plataforma de rideshare para lançamento de sa",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_451",
+            "data_type": "any"
+          }
+        ],
+        "launch_mode": "learning",
+        "next_action": "action_14448",
+        "display_name": "Informações da Plataforma",
+        "topic_switch": {
+          "allowed_from": true,
+          "allowed_into": true,
+          "never_return": false
+        },
+        "disambiguation_opt_out": false
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_130",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Ótimo! Para fazer sua reserva, preciso de algumas informações. Qual é o nome da sua organização ou empresa?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "context": {
+              "variables": [
+                {
+                  "value": {
+                    "expression": "em_andamento"
+                  },
+                  "skill_variable": "reserva_status"
+                }
+              ]
+            },
+            "handlers": [],
+            "question": {
+              "free_text": true
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_130",
+            "next_step": "step_189"
+          },
+          {
+            "step": "step_189",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Qual missão você tem interesse? Alfa-7, Beta-3 ou Gama-1?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Alfa-7",
+                      "value": {
+                        "input": {
+                          "text": "Alfa-7"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Beta-3",
+                      "value": {
+                        "input": {
+                          "text": "Beta-3"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Gama-1",
+                      "value": {
+                        "input": {
+                          "text": "Gama-1"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_9790",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_189",
+            "next_step": "step_323"
+          },
+          {
+            "step": "step_323",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Quantos quilogramas você precisa reservar?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Enter a number."
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "sys-number",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_323",
+            "next_step": "step_645"
+          },
+          {
+            "step": "step_645",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Reserva registrada com sucesso! Entraremos em contato para confirmar os detalhes e o pagamento. Posso ajudar com mais alguma coisa?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_645"
+          }
+        ],
+        "title": "Fazer Reserva",
+        "action": "action_21842",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "action_21842_intent_10848"
+        },
+        "variables": [
+          {
+            "title": "Ótimo! Para fazer sua reserva, preciso de algumas informações. Q",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_130",
+            "data_type": "any"
+          },
+          {
+            "title": "Qual missão você tem interesse? Alfa-7, Beta-3 ou Gama-1?",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_189",
+            "data_type": "any"
+          },
+          {
+            "title": "Quantos quilogramas você precisa reservar?",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_323",
+            "data_type": "number"
+          },
+          {
+            "title": "Reserva registrada com sucesso! Entraremos em contato para confi",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_645",
+            "data_type": "any"
+          }
+        ],
+        "launch_mode": "learning",
+        "next_action": "action_19155",
+        "display_name": "Fazer Reserva",
+        "topic_switch": {
+          "allowed_from": true,
+          "allowed_into": true,
+          "never_return": false
+        },
+        "disambiguation_opt_out": false
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_234",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Para consultar sua reserva, qual é o número do seu pedido ou o nome da sua organização?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "question": {
+              "free_text": true
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_234",
+            "next_step": "step_644"
+          },
+          {
+            "step": "step_644",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Encontrei sua reserva! Aqui estão os detalhes:\n\n📋 Status: Confirmada\n🚀 Missão: Alfa-7\n⚖️ Carga reservada: 3kg\n📅 Data de lançamento: 15/08/2026\n💰 Pagamento: Aprovado\n\nPosso ajudar com mais alguma coisa?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_644"
+          }
+        ],
+        "title": "Quero consultar minha reserva",
+        "action": "action_18844",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "action_18844_intent_44865"
+        },
+        "variables": [
+          {
+            "title": "Para consultar sua reserva, qual é o número do seu pedido ou o n",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_234",
+            "data_type": "any"
+          },
+          {
+            "title": "Encontrei sua reserva! Aqui estão os detalhes: 📋 Status: Confir",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_644",
+            "data_type": "any"
+          }
+        ],
+        "launch_mode": "learning",
+        "next_action": "action_21842",
+        "display_name": "Consultar Reserva",
+        "topic_switch": {
+          "allowed_from": true,
+          "allowed_into": true,
+          "never_return": false
+        },
+        "disambiguation_opt_out": false
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_998",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Entendi que você quer cancelar sua reserva. Qual é o número do pedido ou o nome da sua organização?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_998",
+            "next_step": "step_598"
+          },
+          {
+            "step": "step_598",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Tem certeza que deseja cancelar? Essa ação não pode ser desfeita."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Sim, cancelar",
+                      "value": {
+                        "input": {
+                          "text": "Sim, cancelar"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Não, manter reserva",
+                      "value": {
+                        "input": {
+                          "text": "Não, manter reserva"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_37616",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_598",
+            "next_step": "step_677"
+          },
+          {
+            "step": "step_677",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Sua reserva foi cancelada. Lamentamos que não possa participar dessa missão. Se mudar de ideia, estaremos aqui. Posso ajudar com mais alguma coisa?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_677"
+          }
+        ],
+        "title": "Quero cancelar minha reserva",
+        "action": "action_14448",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "action_14448_intent_5419"
+        },
+        "variables": [
+          {
+            "title": "Tem certeza que deseja cancelar? Essa ação não pode ser desfeita",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_598",
+            "data_type": "any"
+          },
+          {
+            "title": "Sua reserva foi cancelada. Lamentamos que não possa participar d",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_677",
+            "data_type": "any"
+          },
+          {
+            "title": "Entendi que você quer cancelar sua reserva. Qual é o número do p",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_998",
+            "data_type": "any"
+          }
+        ],
+        "launch_mode": "learning",
+        "next_action": "action_18844",
+        "display_name": "Cancelar reserva",
+        "topic_switch": {
+          "allowed_from": true,
+          "allowed_into": true,
+          "never_return": false
+        },
+        "disambiguation_opt_out": false
+      }
+    ],
+    "intents": [
+      {
+        "intent": "action_14448_intent_5419",
+        "examples": [
+          {
+            "text": "Quero cancelar minha reserva"
+          },
+          {
+            "text": "Quero desmarcar minha reserva"
+          },
+          {
+            "text": "Desistir da reserva"
+          },
+          {
+            "text": "Desistir da reserva]"
+          },
+          {
+            "text": "Cancelar reserva"
+          },
+          {
+            "text": "Cancelar meu pedido"
+          },
+          {
+            "text": "Cancelar participação na missão"
+          },
+          {
+            "text": "Quero estornar minha reserva"
+          },
+          {
+            "text": "Como faço para cancelar?"
+          },
+          {
+            "text": "Desejo cancelar a reserva"
+          },
+          {
+            "text": "Quero remover minha carga da missão"
+          },
+          {
+            "text": "Cancelar embarque"
+          },
+          {
+            "text": "Preciso cancelar um slot"
+          },
+          {
+            "text": "Preciso cancelar um slot["
+          },
+          {
+            "text": "Como cancelo minha reserva?"
+          }
+        ]
+      },
+      {
+        "intent": "fallback_connect_to_agent",
+        "examples": [
+          {
+            "text": "Agent help"
+          },
+          {
+            "text": "I would like to speak to a human"
+          },
+          {
+            "text": "Can I connect to an agent?"
+          },
+          {
+            "text": "I would like to speak to someone"
+          },
+          {
+            "text": "Call agent"
+          }
+        ],
+        "description": "Please transfer me to an agent"
+      },
+      {
+        "intent": "action_18844_intent_44865",
+        "examples": [
+          {
+            "text": "Ver minhas reservas"
+          },
+          {
+            "text": "Quero consultar minha reserva"
+          },
+          {
+            "text": "Ver status da minha reserva"
+          },
+          {
+            "text": "Como está minha reserva?"
+          },
+          {
+            "text": "Verificar reserva"
+          },
+          {
+            "text": "Checar status do meu pedido"
+          },
+          {
+            "text": "Quero saber se minha reserva foi confirmada"
+          },
+          {
+            "text": "Status da reserva"
+          },
+          {
+            "text": "Minha reserva foi aprovada?"
+          },
+          {
+            "text": "Consultar status de embarque"
+          },
+          {
+            "text": "Como anda meu pedido?"
+          },
+          {
+            "text": "Verificar confirmação da reserva"
+          }
+        ]
+      },
+      {
+        "intent": "action_21842_intent_10848",
+        "examples": [
+          {
+            "text": "Quero fazer uma reserva"
+          },
+          {
+            "text": "Reservar espaço em uma missão"
+          },
+          {
+            "text": "Quero reservar carga em um foguete"
+          },
+          {
+            "text": "Como faço uma reserva?"
+          },
+          {
+            "text": "Preciso reservar espaço para meu satélite"
+          },
+          {
+            "text": "Quero garantir um slot numa missão"
+          },
+          {
+            "text": "Fazer reserva de payload"
+          },
+          {
+            "text": "Reservar kilogramas em uma missão"
+          },
+          {
+            "text": "Quero embarcar meu cubesat"
+          },
+          {
+            "text": "Como reservo espaço no foguete?"
+          },
+          {
+            "text": "Preciso de espaço numa missão"
+          },
+          {
+            "text": "Quero contratar espaço de lançamento"
+          },
+          {
+            "text": "fazer reserva"
+          }
+        ]
+      },
+      {
+        "intent": "action_46715_intent_43774",
+        "examples": [
+          {
+            "text": "Quais são os requisitos para embarcar?"
+          },
+          {
+            "text": "Como funciona o OrbitShare?"
+          },
+          {
+            "text": "O que é o OrbitShare?"
+          },
+          {
+            "text": "Como funciona a plataforma?"
+          },
+          {
+            "text": "Quais são os planos disponíveis?"
+          },
+          {
+            "text": "Quanto custa reservar espaço?"
+          },
+          {
+            "text": "Quem pode usar o OrbitShare?"
+          },
+          {
+            "text": "Como faço para me cadastrar?"
+          },
+          {
+            "text": "Qual o preço por quilo?"
+          },
+          {
+            "text": "Informações sobre a plataforma"
+          },
+          {
+            "text": "O que vocês oferecem?"
+          },
+          {
+            "text": "Como funciona o rideshare de satélites?"
+          }
+        ]
+      },
+      {
+        "intent": "action_19155_intent_38321",
+        "examples": [
+          {
+            "text": "Ver lançamentos disponíveis"
+          },
+          {
+            "text": "Quais missões estão disponíveis?"
+          },
+          {
+            "text": "Que dia vai ser o próximo lançamento?"
+          },
+          {
+            "text": "Consultar missões disponíveis"
+          },
+          {
+            "text": "Ver datas de lançamento"
+          },
+          {
+            "text": "Informações sobre missões"
+          },
+          {
+            "text": "Quais são os próximos voos?"
+          },
+          {
+            "text": "Lista de missões"
+          },
+          {
+            "text": "Tem alguma missão com espaço disponível?"
+          },
+          {
+            "text": "Quero ver as missões abertas"
+          },
+          {
+            "text": "Quando é o próximo lançamento?"
+          },
+          {
+            "text": "Mostrar próximas missões"
+          },
+          {
+            "text": "Que foguetes têm missão programada?"
+          }
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "entity": "sys-number",
+        "values": []
+      },
+      {
+        "entity": "entity_5751",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Sim, quero reservar",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Não, obrigado",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "sys-yes-no",
+        "values": []
+      },
+      {
+        "entity": "entity_9790",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Gama-1",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Beta-3",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Alfa-7",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "entity_37616",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Não, manter reserva",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Sim, cancelar",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "profane_words",
+        "values": [],
+        "fuzzy_match": false
+      },
+      {
+        "entity": "danger_words",
+        "values": [],
+        "fuzzy_match": false
+      }
+    ],
+    "metadata": {
+      "api_version": {
+        "major_version": "v2",
+        "minor_version": "2018-11-08"
+      },
+      "skill": {
+        "counts": {
+          "actions": 9,
+          "intents": 6,
+          "entities": 7,
+          "data_types": 0,
+          "collections": 0,
+          "global_variables": 5
+        }
+      }
+    },
+    "variables": [
+      {
+        "title": "missao_interesse",
+        "privacy": {
+          "enabled": false
+        },
+        "variable": "missao_interesse",
+        "data_type": "string",
+        "description": ""
+      },
+      {
+        "title": "peso_carga",
+        "privacy": {
+          "enabled": false
+        },
+        "variable": "peso_carga",
+        "data_type": "number",
+        "description": ""
+      },
+      {
+        "title": "reserva_status",
+        "privacy": {
+          "enabled": false
+        },
+        "variable": "reserva_status",
+        "data_type": "string",
+        "description": ""
+      },
+      {
+        "title": "status_pagamento",
+        "privacy": {
+          "enabled": false
+        },
+        "variable": "status_pagamento",
+        "data_type": "string",
+        "description": ""
+      },
+      {
+        "title": "tipo_orbita",
+        "privacy": {
+          "enabled": false
+        },
+        "variable": "tipo_orbita",
+        "data_type": "string",
+        "description": ""
+      }
+    ],
+    "data_types": [],
+    "collections": [],
+    "counterexamples": [],
+    "system_settings": {
+      "variable": {
+        "format": {
+          "time": {
+            "pattern": "short"
+          },
+          "currency": {
+            "fraction_digits": 2
+          }
+        }
+      },
+      "off_topic": {
+        "enabled": true
+      },
+      "auto_learn": {
+        "apply": true
+      },
+      "topic_switch": {
+        "enabled": true,
+        "messages": {
+          "enable_confirmation": true,
+          "confirmation_failure": {
+            "generic": [
+              {
+                "values": [
+                  {
+                    "text_expression": {
+                      "concat": [
+                        {
+                          "scalar": "I'm sorry, I did not catch that, please confirm."
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "response_type": "text",
+                "selection_policy": "sequential"
+              }
+            ]
+          },
+          "confirmation_request": {
+            "generic": [
+              {
+                "values": [
+                  {
+                    "text_expression": {
+                      "concat": [
+                        {
+                          "scalar": "Do you want to continue with the previous topic: "
+                        },
+                        {
+                          "system_variable": "digressed_from"
+                        },
+                        {
+                          "scalar": "?"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "response_type": "text",
+                "selection_policy": "sequential"
+              },
+              {
+                "options": [
+                  {
+                    "label": "Yes",
+                    "value": {
+                      "input": {
+                        "text": "Yes"
+                      }
+                    }
+                  },
+                  {
+                    "label": "No",
+                    "value": {
+                      "input": {
+                        "text": "No"
+                      }
+                    }
+                  }
+                ],
+                "response_type": "option",
+                "repeat_on_reprompt": true
+              }
+            ]
+          }
+        },
+        "max_tries": 3
+      },
+      "generative_ai": {
+        "hap_filter": {
+          "output": {
+            "enabled": true
+          }
+        }
+      },
+      "disambiguation": {
+        "prompt": "Did you mean:",
+        "enabled": true,
+        "randomize": true,
+        "max_suggestions": 5,
+        "suggestion_text_policy": "title",
+        "none_of_the_above_prompt": "None of the above",
+        "use_connect_to_support_prompt": "Connect to support",
+        "single_answer_clarification_prompt": "Something else"
+      },
+      "search_routing": {
+        "target": "conversational_search"
+      },
+      "spelling_auto_correct": true
+    },
+    "learning_opt_out": false,
+    "language": "en"
+  },
+  "description": "created for assistant e21dc54b-b343-48fb-83db-66dac1b9242c",
+  "dialog_settings": {
+    "source_assistant": "39eb7eab-ce61-4e73-92ee-7337c7389c1c"
+  },
+  "created": "2026-06-06T19:44:24.861Z",
+  "updated": "2026-06-06T19:44:24.861Z",
+  "snapshot": "1",
+  "assistant_id": "e21dc54b-b343-48fb-83db-66dac1b9242c",
+  "assistant_references": [
+    {
+      "name": "OrbitShare",
+      "assistant_id": "39eb7eab-ce61-4e73-92ee-7337c7389c1c",
+      "skill_reference": "actions skill"
+    }
+  ]
+}
